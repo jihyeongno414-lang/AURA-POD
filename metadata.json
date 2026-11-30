@@ -1,0 +1,6 @@
+{
+  "name": "AURA — AURA Pods Pro",
+  "description": "소음은 지우고, 오직 사운드만 남기다. 차세대 프리미엄 무선 이어폰 AURA Pods Pro 공식 제품 소개 및 구매 페이지.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

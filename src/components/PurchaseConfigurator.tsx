@@ -82,7 +82,7 @@ export function PurchaseConfigurator({
                   <span className="text-sm font-semibold text-white">1. 컬러 선택</span>
                   <span className="text-xs text-zinc-400">{activeVariant.nameKo}</span>
                 </div>
-                <div className="mt-3 grid grid-cols-3 gap-3">
+                <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
                   {(Object.keys(COLOR_VARIANTS) as ColorId[]).map((cId) => {
                     const variant = COLOR_VARIANTS[cId];
                     const isSelected = selectedColor === cId;
@@ -91,7 +91,7 @@ export function PurchaseConfigurator({
                         key={cId}
                         type="button"
                         onClick={() => onSelectColor(cId)}
-                        className={`flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all duration-150 ${
+                        className={`flex flex-col items-start gap-2 rounded-xl border p-2.5 sm:p-3.5 text-left transition-all duration-150 ${
                           isSelected
                             ? 'border-white bg-white/[0.08]'
                             : 'border-white/10 bg-[#09090B] hover:border-white/25'
@@ -102,7 +102,7 @@ export function PurchaseConfigurator({
                           style={{ backgroundColor: variant.swatchHex }}
                           aria-hidden="true"
                         />
-                        <span className="text-xs font-medium text-white whitespace-nowrap">
+                        <span className="text-[11px] sm:text-xs font-medium text-white">
                           {variant.nameKo}
                         </span>
                       </button>

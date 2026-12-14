@@ -11,19 +11,19 @@ interface EarbudVisualProps {
 
 const STUDIO_PHOTOS: Record<ColorId, { set: string; earbuds: string; case: string }> = {
   midnight: {
-    set: '/src/assets/images/studio_midnight_set_1796023091145.jpg',
-    earbuds: '/src/assets/images/studio_earbuds_macro_1796023093487.jpg',
-    case: '/src/assets/images/studio_case_closed_1796023093607.jpg',
+    set: `${import.meta.env.BASE_URL}src/assets/images/studio_midnight_set_1796023091145.jpg`,
+    earbuds: `${import.meta.env.BASE_URL}src/assets/images/studio_earbuds_macro_1796023093487.jpg`,
+    case: `${import.meta.env.BASE_URL}src/assets/images/studio_case_closed_1796023093607.jpg`,
   },
   ceramic: {
-    set: '/src/assets/images/studio_ceramic_set_1796023091049.jpg',
-    earbuds: '/src/assets/images/studio_ceramic_set_1796023091049.jpg',
-    case: '/src/assets/images/studio_ceramic_set_1796023091049.jpg',
+    set: `${import.meta.env.BASE_URL}src/assets/images/studio_ceramic_set_1796023091049.jpg`,
+    earbuds: `${import.meta.env.BASE_URL}src/assets/images/studio_ceramic_set_1796023091049.jpg`,
+    case: `${import.meta.env.BASE_URL}src/assets/images/studio_ceramic_set_1796023091049.jpg`,
   },
   titanium: {
-    set: '/src/assets/images/studio_titanium_set_1796023092458.jpg',
-    earbuds: '/src/assets/images/studio_titanium_set_1796023092458.jpg',
-    case: '/src/assets/images/studio_titanium_set_1796023092458.jpg',
+    set: `${import.meta.env.BASE_URL}src/assets/images/studio_titanium_set_1796023092458.jpg`,
+    earbuds: `${import.meta.env.BASE_URL}src/assets/images/studio_titanium_set_1796023092458.jpg`,
+    case: `${import.meta.env.BASE_URL}src/assets/images/studio_titanium_set_1796023092458.jpg`,
   },
 };
 
@@ -89,6 +89,11 @@ export function EarbudVisual({
         className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_48px_rgba(10,10,12,0.8)]"
       />
 
+      {/* AI-Generated Image Disclosure Caption */}
+      <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] text-zinc-400">
+        <span>AI로 만든 이미지 · {variant.nameKo}</span>
+      </div>
+
       {/* Live Laser Engraving Overlay directly on the smooth front face of the Midnight Black closed case */}
       {showDirectCaseEngraving && (
         <div className="pointer-events-none absolute inset-x-0 top-[63%] flex justify-center">
@@ -105,7 +110,7 @@ export function EarbudVisual({
 
       {/* Subtle Etched Engraving Strip for Ceramic / Titanium previews when custom engraving is typed */}
       {view === 'case' && colorId !== 'midnight' && displayEngraving && (
-        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border border-white/15 bg-[#0A0A0C]/85 px-4 py-2.5">
+        <div className="pointer-events-none absolute inset-x-4 bottom-9 flex items-center justify-between rounded-xl border border-white/15 bg-[#0A0A0C]/85 px-4 py-2.5">
           <span className="text-[11px] text-zinc-400">레이저 각인 적용 시안</span>
           <span className="font-sans text-sm font-semibold tracking-[0.14em] text-white">
             {displayEngraving}

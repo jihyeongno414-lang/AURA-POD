@@ -252,6 +252,7 @@ export function AuraPods3DViewer({ colorId, onChangeColor }: AuraPods3DViewerPro
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const [activePreset, setActivePreset] = useState<CameraPreset>('iso');
+  const [webglUnavailable, setWebglUnavailable] = useState<boolean>(false);
 
   const isOpenRef = useRef<boolean>(isOpen);
   const autoRotateRef = useRef<boolean>(autoRotate);
@@ -291,10 +292,16 @@ export function AuraPods3DViewer({ colorId, onChangeColor }: AuraPods3DViewerPro
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
     camera.position.set(...CAMERA_PRESETS.iso.pos);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglUnavailable(true);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1156,11 +1163,19 @@ export function AuraPods3DViewer({ colorId, onChangeColor }: AuraPods3DViewerPro
       </div>
 
       {/* Isolated Three.js WebGL Mount Container */}
-      <div
-        ref={mountRef}
-        className="h-full w-full cursor-grab active:cursor-grabbing touch-none"
-        aria-label="AURA Pods Pro 360도 3D 인터랙티브 제품 뷰어"
-      />
+      {webglUnavailable ? (
+        <div className="flex h-full w-full items-center justify-center p-6 text-center">
+          <p className="text-sm text-zinc-400">
+            이 브라우저 환경에서는 3D WebGL 뷰어를 사용할 수 없습니다. 아래 컬러 뷰어에서 제품 이미지를 확인해 주세요.
+          </p>
+        </div>
+      ) : (
+        <div
+          ref={mountRef}
+          className="h-full w-full cursor-grab active:cursor-grabbing touch-none"
+          aria-label="AURA Pods Pro 360도 3D 인터랙티브 제품 뷰어"
+        />
+      )}
 
       {/* Unified Bottom Control Dock */}
       <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex flex-col items-center gap-2">
@@ -1227,9 +1242,9 @@ export function AuraPods3DViewer({ colorId, onChangeColor }: AuraPods3DViewerPro
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0A0C]/90 px-3.5 py-1 text-[11px] font-medium text-zinc-300">
-          <Move3d className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-          <span>마우스로 드래그하여 360° 회전해 보세요 · 휠 스크롤로 확대/축소</span>
+        <div className="inline-flex max-w-full items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-[#0A0A0C]/90 px-3 py-1 text-center text-[11px] leading-snug font-medium text-zinc-300">
+          <Move3d className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+          <span>드래그하여 360° 회전 · 스크롤 확대/축소</span>
         </div>
       </div>
     </div>

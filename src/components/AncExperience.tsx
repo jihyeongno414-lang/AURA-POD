@@ -82,10 +82,15 @@ export function AncExperience() {
       return;
     }
 
+    let noiseSource: AudioBufferSourceNode | null = null;
     try {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       audioCtxRef.current = ctx;
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
 
       // Create soft brown-like ambient noise buffer
       const bufferSize = ctx.sampleRate * 2;
@@ -102,6 +107,7 @@ export function AncExperience() {
       const noise = ctx.createBufferSource();
       noise.buffer = noiseBuffer;
       noise.loop = true;
+      noiseSource = noise;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
@@ -122,9 +128,18 @@ export function AncExperience() {
     }
 
     return () => {
+      if (noiseSource) {
+        try {
+          noiseSource.stop();
+        } catch {
+          // ignore if already stopped
+        }
+      }
       if (audioCtxRef.current) {
         audioCtxRef.current.close().catch(() => {});
         audioCtxRef.current = null;
+        gainNodeRef.current = null;
+        filterNodeRef.current = null;
       }
     };
   }, [audioPlaying, env]);
@@ -254,7 +269,7 @@ export function AncExperience() {
             <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#09090B] p-4 sm:p-6">
-                  <div className="mb-3 flex items-center justify-between text-xs text-zinc-400">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
                     <span>실시간 음압 파형 시뮬레이션</span>
                     <span className="font-mono tabular-nums text-zinc-300">
                       {isAncActive ? currentEnv.freqNote : '외부 소음 원음 유입 중'}

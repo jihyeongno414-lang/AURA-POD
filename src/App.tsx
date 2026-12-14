@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, Star } from 'lucide-react';
 import { AncExperience } from './components/AncExperience';
 import { AuraPods3DViewer } from './components/AuraPods3DViewer';
+import { CreditsSection } from './components/CreditsSection';
 import { EarbudVisual } from './components/EarbudVisual';
 import { LifestyleGallery } from './components/LifestyleGallery';
 import { Navbar } from './components/Navbar';
@@ -294,7 +295,7 @@ export default function App() {
                 {/* Left Visual Stage */}
                 <div className="lg:col-span-7">
                   <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#16161B] to-[#0B0B0E] p-6 sm:p-10">
-                    <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                       <span className="font-mono text-xs text-zinc-400">
                         {activeDesignVariant.nameEn}
                       </span>
@@ -602,6 +603,9 @@ export default function App() {
             </RevealSection>
           </div>
         </section>
+
+        {/* 12. Project Credits & Attribution */}
+        <CreditsSection />
       </main>
 
       {/* Quiet Brand & Customer Support Footer */}
@@ -611,19 +615,19 @@ export default function App() {
             <div className="lg:col-span-2">
               <p className="text-base font-bold tracking-[0.22em] text-white">AURA</p>
               <p className="mt-3 max-w-md text-xs leading-relaxed text-zinc-400">
-                (주)아우라어쿠스틱스 · 서울특별시 강남구 테헤란로 152 · 사업자등록번호 214-88-90412 · 통신판매업신고 제2026-서울강남-01824호
+                (주)아우라어쿠스틱스 · 학생 과제용 가상 브랜드 데모 (실제 주소 및 사업자등록번호 미운영)
               </p>
               <p className="mt-4 text-xs text-zinc-500">
-                Copyright © 2026 AURA Acoustics Inc. All rights reserved.
+                Copyright © 2026 AURA Acoustics (Student Project Demo).
               </p>
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold text-zinc-200">고객센터 안내</h3>
+              <h3 className="text-xs font-semibold text-zinc-200">고객센터 안내 (가상 데모)</h3>
               <ul className="mt-3 space-y-1.5 text-xs text-zinc-400">
-                <li className="font-mono tabular-nums text-zinc-200">1588-0492</li>
-                <li>평일 09:30 – 18:00 (점심 12:30 – 13:30)</li>
-                <li>support@aura-audio.kr</li>
+                <li className="text-zinc-200">전화번호 미운영 (학생 과제용)</li>
+                <li>평일 09:30 – 18:00 (가상 운영 시간)</li>
+                <li>실제 연락처 및 개인정보를 수집하지 않습니다</li>
               </ul>
             </div>
 
@@ -648,6 +652,11 @@ export default function App() {
                 <li>
                   <a href="#faq" className="hover:text-white">
                     자주 묻는 질문
+                  </a>
+                </li>
+                <li>
+                  <a href="#credits" className="hover:text-white">
+                    Credits 및 출처
                   </a>
                 </li>
               </ul>

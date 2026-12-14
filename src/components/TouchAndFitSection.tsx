@@ -173,7 +173,7 @@ export function TouchAndFitSection() {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                     <span className="font-mono font-semibold text-white">SIZE {activeTip.size}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums text-[#60A5FA]">{activeTip.diameter}</span>

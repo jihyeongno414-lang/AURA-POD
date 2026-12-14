@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: '#compare', label: '스펙 비교' },
   { href: '#reviews', label: '리뷰' },
   { href: '#faq', label: 'FAQ' },
+  { href: '#credits', label: 'Credits' },
 ];
 
 export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
@@ -28,7 +29,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#overview"
@@ -38,7 +39,7 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
         </a>
 
         {/* Zone 2: Concise single-line anchor links */}
-        <nav aria-label="주요 섹션 이동" className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+        <nav aria-label="주요 섹션 이동" className="hidden md:flex items-center gap-3.5 lg:gap-6 text-xs lg:text-sm font-medium text-zinc-400">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
